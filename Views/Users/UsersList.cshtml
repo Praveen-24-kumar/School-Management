@@ -1,0 +1,72 @@
+﻿@model List<SchoolManagement.Models.UsersModel>
+
+<div class="container mt-2">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>👥 Users List</h3>
+
+        <a asp-action="AddUsers" class="btn btn-success">
+            ➕ Add User
+        </a>
+    </div>
+
+    <div class="table-responsive shadow-sm">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>User ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Phone No</th>
+                    <th>Role</th>
+                    <th>Active</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.UserId</td>
+                        <td>@user.Name</td>
+                        <td>@user.Username</td>
+                        <td>@user.Password</td>
+                        <td>@user.PhoneNo</td>
+                        <td>@user.Role</td>
+
+                        <td>
+                            @(user.IsActive ? "Yes" : "No")
+                        </td>
+
+                        <td>
+
+                            <a asp-action="EditUsers"
+                               asp-route-id="@user.UserId"
+                               class="btn btn-primary btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="DeleteUsers"
+                               asp-route-id="@user.UserId"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure?')">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

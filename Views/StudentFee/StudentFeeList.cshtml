@@ -1,0 +1,79 @@
+﻿@model List<PaymentInfoModel>
+
+@* @{
+    ViewData["Title"] = "Students Collection Fees Table";
+} *@
+<div class="container-fluid p-4">
+	<h4>Students Collection Fees Table</h4>
+
+	<form method="get" asp-action="StudentFeeList" class="mb-3 d-flex">
+		<a asp-action="StudentFeeList" class="btn btn-secondary w-50 me-2">📚 All</a>
+		<input type="text" name="nameSearch" placeholder="Name Search Here..." class="form-control me-2" value="@Context.Request.Query["nameSearch"]" />
+
+		<input type="text" name="classSearch" placeholder="Class Search Here..." class="form-control me-2" value="@Context.Request.Query["classSearch"]" />
+
+		<button type="submit" class="btn btn-primary">SEARCH</button>
+	</form>
+
+	<table class="table table-bordered table-striped table-hover">
+		<thead class="table-light">
+			<tr>
+				@* <th>ID</th> *@
+				<th>Photo</th>
+				<th>Name</th>
+				<th>Gender</th>
+				<th>Parents Name</th>
+				<th>Class</th>
+				<th>Section</th>
+				<th>Fees</th>
+				<th>Status</th>
+				<th>Phone</th>
+				<th>E-mail</th>
+				<th>Date</th>
+				<th>Action</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var s in Model)
+			{
+				<tr>
+
+					<td><img src="@s.Photo" width="30" height="30" class="rounded-circle" /></td>
+					<td>@s.Name</td>
+					<td>@s.Gender</td>
+					<td>@s.ParentName</td>
+					<td>@s.Class</td>
+					<td>@s.Section</td>
+					<td>@s.Fees</td>
+					<td>
+						@if (s.Status.ToLower() == "paid")
+						{
+							<span class="badge bg-success">Paid</span>
+						}
+						else
+						{
+							<span class="badge bg-danger">Due</span>
+						}
+					</td>
+					<td>@s.Phone</td>
+					<td>@s.Email</td>
+					<td>@(s.PaymentDate.HasValue? s.PaymentDate.Value.ToString("MM/dd/yyyy") : "")</td>
+
+					<td>
+
+
+						<a asp-action="Details" asp-route-id="@s.StudentFeeId" class="btn btn-info btn-sm">
+							<i class="fa fa-eye"></i>
+						</a>
+						<a asp-action="AddPayment" asp-route-id="@s.StudentFeeId" class="btn btn-warning btn-sm">
+							<i class="fa fa-edit"></i>
+						</a>
+						<a asp-action="DeleteFee" asp-route-id="@s.StudentFeeId" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">
+							<i class="fa fa-trash"></i>
+						</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

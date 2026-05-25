@@ -1,0 +1,106 @@
+﻿@model SchoolManagement.Models.PaymentInfoModel
+<div class="container-fluid p-5">
+
+	<div class="card">
+
+		<div class="card-header bg-white border-bottom">
+			<h5 class="mb-0">Payment Information</h5>
+		</div>
+		<div class="card-body">
+			<form asp-action="SavePayment" method="post">
+				<div class="row">
+					<div class="col-md-3">
+						<label asp-for="Name"></label>
+						<select asp-for="Name" class="form-control">
+							<option value="" class="text-center">Select</option>
+							@if (Model.StudentList != null && Model.StudentList.Count > 0)
+							{
+								foreach (var item in Model.StudentList)
+								{
+									<option value="@item.Name">@item.Name</option>
+								}
+							}
+						</select>
+						<span asp-validation-for="Name" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="StudentFeeId"></label>
+						<input asp-for="StudentFeeId" class="form-control" readonly />
+						<span asp-validation-for="StudentFeeId" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="Class"></label>
+						<select asp-for="Class" class="form-control">
+							<option value="">--Select Class--</option>
+							<option>1</option>
+							<option>2</option>
+							<option>3</option>
+							<option>4</option>
+						</select>
+						<span asp-validation-for="Class" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="Section"></label>
+						<select asp-for="Section" class="form-control">
+							<option value="">--Select Section--</option>
+							<option>A</option>
+							<option>B</option>
+							<option>C</option>
+						</select>
+						<span asp-validation-for="Section" class="text-danger"></span>
+					</div>
+				</div>
+
+				<br />
+
+				<div class="row">
+					<div class="col-md-3">
+						<label asp-for="Fees"></label>
+						<input asp-for="Fees" class="form-control" />
+						<span asp-validation-for="Fees" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="PaymentMethod"></label>
+						<select asp-for="PaymentMethod" class="form-control">
+							<option value="">--Select Method--</option>
+							<option>Cash</option>
+							<option>Card</option>
+							<option>UPI</option>
+						</select>
+						<span asp-validation-for="PaymentMethod" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="Status"></label>
+						<select asp-for="Status" class="form-control">
+							<option value="">--Select Status--</option>
+							<option>Paid</option>
+							<option>Unpaid</option>
+						</select>
+						<span asp-validation-for="Status" class="text-danger"></span>
+					</div>
+
+					<div class="col-md-3">
+						<label asp-for="PaymentDate">Date</label>
+						<input asp-for="PaymentDate" type="date" class="form-control" />
+						<span asp-validation-for="PaymentDate" class="text-danger"></span>
+					</div>
+				</div>
+
+				<br />
+				<button type="submit" class="btn btn-warning">Save</button>
+				<button type="reset" class="btn btn-dark">Reset</button>
+			</form>
+
+			@if (TempData["Success"] != null)
+			{
+				<div class="alert alert-success mt-3">@TempData["Success"]</div>
+			}
+		</div>
+	</div>
+
+</div>

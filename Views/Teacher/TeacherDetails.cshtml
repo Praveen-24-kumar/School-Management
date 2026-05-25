@@ -1,0 +1,87 @@
+﻿@model SchoolManagement.Models.AddTeacherModel
+
+@{
+    ViewData["Title"] = "About " + Model.Name;
+}
+
+<div class="container mt-4">
+        <div class="text-center">
+            <h3>Tearcher Details</h3>
+        </div>
+    <h5>About @Model.Name</h5>
+    <div class="row mt-4">
+        <!-- Profile Image -->
+        <div class="col-md-3 text-center">
+
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <img src="@Model.PhotoPath" alt="Student Photo" class="img-thumbnail mb-2" style="width:180px; height:180px; object-fit:cover;">
+                <h4>Teacher Photo</h4>
+            }
+           
+        </div>
+
+        <!-- Teacher Details -->
+        <div class="col-md-9">
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Name :</div>
+                <div class="col-sm-8">@Model.Name</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Gender :</div>
+                <div class="col-sm-8">@Model.Gender</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Date Of Birth :</div>
+                <div class="col-sm-8">@Model.DateOfBirth</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Religion :</div>
+                <div class="col-sm-8">@Model.Religion</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">E-mail :</div>
+                <div class="col-sm-8">@Model.Email</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Joining Date :</div>
+                <div class="col-sm-8">@Model.JoiningDate</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Subject :</div>
+                <div class="col-sm-8">@Model.Subject</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Class :</div>
+                <div class="col-sm-8">@Model.Class</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Section :</div>
+                <div class="col-sm-8">@Model.Section</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">ID :</div>
+                <div class="col-sm-8">@Model.TeacherId</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Address :</div>
+                <div class="col-sm-8">@Model.Address</div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4 fw-bold">Phone :</div>
+                <div class="col-sm-8">@Model.PhoneNo</div>
+            </div>
+        </div>
+    </div>
+</div>

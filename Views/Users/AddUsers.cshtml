@@ -1,0 +1,92 @@
+﻿@model SchoolManagement.Models.UsersModel
+
+<div class="container mt-5">
+	<div class="card shadow-lg">
+		<div class="card-header bg-primary text-white">
+			<h4 class="mb-0">👤 Create New User</h4>
+		</div>
+		<div class="card-body">
+			<form asp-action="AddUsers" method="post">
+				<div class="row g-3">
+
+					<input type="hidden" asp-for="UserId" />
+
+					<div class="col-md-6">
+						<label asp-for="Name" class="form-label fw-semibold">Full Name</label>
+						<input asp-for="Name" class="form-control" list="nameList" placeholder="Enter or select name" />
+
+						<datalist id="nameList">
+							@if (Model.RoleList != null && Model.RoleList.Count > 0)
+							{
+								foreach (var item in Model.RoleList)
+								{
+									<option value="@item.Name"></option>
+								}
+							}
+						</datalist>
+					</div>
+
+
+					<div class="col-md-6">
+						<label asp-for="Username" class="form-label fw-semibold">Email Address</label>
+						<input asp-for="Username" class="form-control" placeholder="example@email.com" />
+					</div>
+					<div class="col-md-6">
+						<label asp-for="Password" class="form-label fw-semibold">Password</label>
+						<input asp-for="Password" class="form-control" placeholder="Enter Password" />
+					</div>
+
+					<div class="col-md-6">
+						<label asp-for="PhoneNo" class="form-label fw-semibold">Phone Number</label>
+						<input asp-for="PhoneNo" class="form-control" placeholder="e.g. 9876543210" />
+					</div>
+
+					<div class="col-md-6">
+						<label asp-for="Role" class="form-label fw-semibold">Role</label>
+						@* <input asp-for="Role" class="form-control" placeholder="e.g. Enter Role" /> *@
+						 <select asp-for="Role" class="form-control">
+							<option value="" class="text-center">Select</option>
+							@if (Model.RoleList != null && Model.RoleList.Count > 0)
+							{
+								foreach (var item in Model.RoleList)
+								{
+									<option value="@item.Role">@item.Role</option>
+								}
+							}
+						</select> 
+
+					</div>
+
+					@* <div class="col-md-6">
+                        <label asp-for="IsActive" class="form-label fw-semibold">Is Active?</label>
+                        <select asp-for="IsActive" class="form-select">
+                            <option value="">-- Select Status --</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+
+
+
+					@* <div class="col-md-6">
+                        <label asp-for="Deleted" class="form-label fw-semibold">Deleted?</label>
+                        <select asp-for="Deleted" class="form-select">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div> *@
+					<div class="form-group form-check col-md-6">
+						<input asp-for="IsActive" class="form-check-input" />
+						<label asp-for="IsActive" class="form-check-label">Is Active?</label>
+					</div>
+
+					<div class="col-12 d-flex justify-content-end">
+						<button type="submit" class="btn btn-success px-4">💾 Save User</button>
+					</div>
+
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,98 @@
+﻿@model IEnumerable<SchoolManagement.Models.AddStudentModel>
+
+<div class="container-fluid ">
+	<h4 class="mb-4">All Students</h4>
+	<form method="get" asp-action="StudentList">
+		<div class="d-flex justify-content-end mb-3">
+            <a asp-action="StudentList" class="btn btn-secondary w-20 me-2">📚 All</a>
+			<input type="text" name="rollSearch" class="form-control w-25 me-2" placeholder="Roll Type Here..." value="@Context.Request.Query["rollSearch"]" />
+			<input type="text" name="classSearch" class="form-control w-25 me-2" placeholder="Type Class..." value="@Context.Request.Query["classSearch"]" />
+			<button type="submit" class="btn btn-primary">Search</button>
+		</div>
+	</form>
+
+    <table class="table table-sm table-bordered table-hover text-center align-middle">
+        <thead class="table-light">
+            <tr>
+                @* <th><input type="checkbox" /></th> *@
+
+                <th class="text-nowrap">Roll</th>
+                <th class="text-nowrap">Photo</th>
+                <th class="text-nowrap">Name</th>
+                <th class="text-nowrap">Gender</th>
+                <th class="text-nowrap">Parents Name</th>
+                <th class="text-nowrap">Class</th>
+                <th class="text-nowrap">Section</th>
+                <th class="text-nowrap">Address</th>
+                <th class="text-nowrap">Date of Birth</th>
+                <th class="text-nowrap">Mobile No</th>
+                <th class="text-nowrap">Email</th>
+                <th class="text-nowrap">Reg. Amount</th>
+                <th class="text-nowrap">Status</th>
+                <th class="text-nowrap">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    @* <td><input type="checkbox" /></td> *@
+                    <td># @student.Roll</td>
+                  
+                    <td>
+                        <img src="@student.StudentPhotoPath" alt="Student Photo" width="40" height="40" class="rounded-circle" />
+                    </td>
+                    <td>@student.Name</td>
+                    <td>@student.Gender</td>
+                    <td>@student.FatherName</td>
+                    <td>@student.Class</td>
+                    <td>@student.Section</td>
+                    <td>@student.PresentAddress</td>
+                    <td>@student.DOB</td>
+                    <td>@student.Phone</td>
+                    <td>@student.Email</td>
+                    <td>@student.Amount</td>
+                    <td class="status-cell">@student.Status</td>
+                    <td class="d-flex justify-content-center gap-1">
+                        <a asp-action="Details" asp-route-id="@student.StudentId" class="btn btn-sm btn-info text-white">
+                            <i class="fa fa-eye"></i>
+                        </a>
+                        <a asp-action="Add" asp-route-id="@student.StudentId" class="btn btn-sm btn-warning text-white">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@student.StudentId" class="btn btn-sm btn-danger text-white">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+@section Scripts {
+	<script>
+				$(document).ready(function () {
+			$(".status-cell").each(function () {
+				var status = $(this).text().trim().toLowerCase();
+				console.log("Status:", status); // Debug
+
+				if (status.includes("paid")) {
+					$(this).css({
+						"background-color": "green",
+						"color": "white",
+						"font-weight": "bold"
+					});
+				} else if (status.includes("due")) {
+					$(this).css({
+						"background-color": "red",
+						"color": "white",
+						"font-weight": "bold"
+					});
+				}
+			});
+		});
+
+	</script>
+}

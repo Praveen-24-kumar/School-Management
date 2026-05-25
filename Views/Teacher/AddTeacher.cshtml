@@ -1,0 +1,118 @@
+﻿@model SchoolManagement.Models.AddTeacherModel
+
+<h4 class="px-4">Teacher Information</h4>
+<hr />
+<form asp-action="AddTeacher" enctype="multipart/form-data" method="post" class="p-4 bg-light rounded shadow-sm">
+    <div class="row">
+        <input type="hidden" asp-for="TeacherId" />
+        <input type="hidden" asp-for="PhotoPath" />
+
+        <div class="col-md-3">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Class</label>
+            <select asp-for="Class" class="form-control">
+                <option value="">Please Select Class</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+            </select>
+            <span asp-validation-for="Class" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Section</label>
+            <select asp-for="Section" class="form-control">
+                <option value="">Please Select Section</option>
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+            </select>
+            <span asp-validation-for="Section" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Gender</label>
+            <select asp-for="Gender" class="form-control">
+                <option value="">Please Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Date Of Birth</label>
+            <input asp-for="DateOfBirth" type="date" class="form-control" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Joining Date</label>
+            <input asp-for="JoiningDate" type="date" class="form-control" />
+            <span asp-validation-for="JoiningDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>ID No</label>
+            <input asp-for="IdNo" class="form-control" />
+            <span asp-validation-for="IdNo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Subject</label>
+            <select asp-for="Subject" class="form-control">
+                <option value="">Please Select Subject</option>
+                <option>Math</option>
+                <option>Science</option>
+                <option>English</option>
+            </select>
+            <span asp-validation-for="Subject" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Religion</label>
+            <input asp-for="Religion" class="form-control" />
+            <span asp-validation-for="Religion" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>E-mail</label>
+            <input asp-for="Email" type="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Phone No</label>
+            <input asp-for="PhoneNo" class="form-control" />
+            <span asp-validation-for="PhoneNo" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label>Address</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label>Upload Teacher Photo (150px x 150px)</label>
+            <input asp-for="Photo" type="file" class="form-control" />
+            <span asp-validation-for="Photo" class="text-danger"></span>
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <img src="@Model.PhotoPath" style="width:100px; height:100px;" />
+            }
+        </div>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-warning">Save</button>
+    <button type="reset" class="btn btn-primary">Reset</button>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

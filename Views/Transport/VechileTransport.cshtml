@@ -1,0 +1,88 @@
+﻿@using static SchoolManagement.Models.TransportModel
+@model TransportPageViewModel
+
+<div class="row p-4">
+    <!-- Left Side Form -->
+    <div class="col-md-4 card">
+        <h5 class="border-bottom border-2 p-2">Add New Transport</h5>
+
+        <!-- Show all validation errors -->
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <form asp-action="Save" method="post">
+            <input type="hidden" asp-for="Transport.TransportId" />
+
+            <div class="form-group mb-2">
+                <label asp-for="Transport.RouteName"></label>
+                <input asp-for="Transport.RouteName" class="form-control" />
+                <span asp-validation-for="Transport.RouteName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Transport.VehicleNo"></label>
+                <input asp-for="Transport.VehicleNo" class="form-control" />
+                <span asp-validation-for="Transport.VehicleNo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Transport.DriverName"></label>
+                <input asp-for="Transport.DriverName" class="form-control" />
+                <span asp-validation-for="Transport.DriverName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Transport.DriverLicense"></label>
+                <input asp-for="Transport.DriverLicense" class="form-control" />
+                <span asp-validation-for="Transport.DriverLicense" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="Transport.ContactNumber"></label>
+                <input asp-for="Transport.ContactNumber" class="form-control" type="tel" pattern="[0-9]*" inputmode="numeric" />
+                <span asp-validation-for="Transport.ContactNumber" class="text-danger"></span>
+            </div>
+
+            <br />
+            <button type="submit" class="btn btn-warning mb-2">Submit</button>
+            <button type="reset" class="btn btn-dark mb-2">Reset</button>
+        </form>
+    </div>
+
+    <!-- Right Side Table -->
+    <div class="col-md-8 card">
+        <h5 class="border-bottom border-2 p-2">Transport List</h5>
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>Route</th>
+                    <th>Vehicle</th>
+                    <th>Driver</th>
+                    <th>License</th>
+                    <th>Contact</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.TransportList)
+                {
+                    <tr>
+                        <td>@t.RouteName</td>
+                        <td>@t.VehicleNo</td>
+                        <td>@t.DriverName</td>
+                        <td>@t.DriverLicense</td>
+                        <td>@t.ContactNumber</td>
+                        <td>
+                            <a asp-action="VechileTransport" asp-route-id="@t.TransportId" class="btn btn-sm btn-success">✏️</a>
+                            <a asp-action="Delete" asp-route-id="@t.TransportId" onclick="return confirm('Are you sure?')" class="btn btn-sm btn-danger">🗑️</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 🧠 This must be at the end of your view to enable client-side validation -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

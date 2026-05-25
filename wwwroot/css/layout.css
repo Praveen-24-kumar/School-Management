@@ -1,0 +1,26 @@
+﻿body {
+}
+
+#sidebarMenu {
+    height: calc(100vh - 230px); /* NPS + Profile card */
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+
+    /* Optional scrollbar */
+    #sidebarMenu::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #sidebarMenu::-webkit-scrollbar-thumb {
+        background: #6c757d;
+        border-radius: 10px;
+    }
+#sidebarMenu {
+    height: calc(100vh - 230px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}

@@ -1,0 +1,257 @@
+﻿@model AddStudentModel
+
+<div class=" container-fluid mt-4">
+    <h4 class="mb-4">Add Student Form</h4>
+
+    <form asp-action="Add" asp-controller="Student" method="post" enctype="multipart/form-data">
+         <input type="hidden" asp-for="StudentId" /> 
+        <input type="hidden" asp-for="StudentPhotoPath" />
+        <input type="hidden" asp-for="ParentPhotoPath" />
+
+        <!-- Student Information -->
+        <div class="card mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0">Student Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Class" class="form-label"></label>
+                        @* <select asp-for="Class" class="form-control">
+                            <option value="">Please Select Class</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                            <option>8</option>
+                            <option>9</option>
+                            <option>10</option>
+                            <option>11</option>
+                            <option>12</option>                            
+                        </select> *@
+                        <select asp-for="Class" class="form-control" id="Class">
+                            <option value="">Please Select Class</option>
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Class" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Section" class="form-label"></label>
+                        <select asp-for="Section" class="form-control">
+                            <option value="">Please Select Section</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                            <option>E</option>
+                            <option>A+</option>
+                            <option>B+</option>
+                            <option>C+</option>
+                            <option>D+</option>
+                            <option>E+</option>
+                        </select>
+                        <span asp-validation-for="Section" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Gender" class="form-label"></label>
+                        <select asp-for="Gender" class="form-control">
+                            <option value="">Please Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                        </select>
+                        <span asp-validation-for="Gender" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="DOB" class="form-label"></label>
+                        <input asp-for="DOB" type="date" class="form-control" />
+                        <span asp-validation-for="DOB" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Roll" class="form-label"></label>
+                        <input asp-for="Roll" class="form-control" id="Roll" />
+
+                        <span asp-validation-for="Roll" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="AdmissionNo" class="form-label"></label>
+                        <input asp-for="AdmissionNo" class="form-control" id="AdmissionNo" readonly />
+                        <span asp-validation-for="AdmissionNo" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Religion" class="form-label"></label>
+                        <input asp-for="Religion" class="form-control" />
+                        <span asp-validation-for="Religion" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Upload Student Photo</label>
+                        <input asp-for="StudentPhoto" type="file" class="form-control" />
+                        <span asp-validation-for="StudentPhoto" class="text-danger"></span>
+                        @if(!String.IsNullOrEmpty(Model.StudentPhotoPath))
+                        {
+                            <a href="@Model.StudentPhotoPath" target="_blank">Student Photo</a>
+                            @* <img src="@Model.StudentPhotoPath " style="width:100px; height:100px;"/> *@
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parents Information -->
+        <div class="card mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0">Parents Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="FatherName" class="form-label"></label>
+                        <input asp-for="FatherName" class="form-control" />
+                        <span asp-validation-for="FatherName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="MotherName" class="form-label"></label>
+                        <input asp-for="MotherName" class="form-control" />
+                        <span asp-validation-for="MotherName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="FatherOccupation" class="form-label"></label>
+                        <input asp-for="FatherOccupation" class="form-control" />
+                        <span asp-validation-for="FatherOccupation" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="MotherOccupation" class="form-label"></label>
+                        <input asp-for="MotherOccupation" class="form-control" />
+                        <span asp-validation-for="MotherOccupation" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Nationality" class="form-label"></label>
+                        <input asp-for="Nationality" class="form-control" />
+                        <span asp-validation-for="Nationality" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PresentAddress" class="form-label"></label>
+                        <input asp-for="PresentAddress" class="form-control" />
+                        <span asp-validation-for="PresentAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="PermanentAddress" class="form-label"></label>
+                        <input asp-for="PermanentAddress" class="form-control" />
+                        <span asp-validation-for="PermanentAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Upload Parent Photo (150px x 150px)</label>
+                        <input asp-for="ParentPhoto" type="file" class="form-control" />
+                        <span asp-validation-for="ParentPhoto" class="text-danger"></span>
+                        @* @if (!String.IsNullOrEmpty(Model.StudentPhotoPath))
+                        {
+                            <a href="@Model.StudentPhotoPath" target="_blank">Student Photo</a>
+                            @* <img src="@Model.StudentPhotoPath " style="width:100px; height:100px;"/> 
+                        } *@
+
+                        @if(!String.IsNullOrEmpty(Model.ParentPhotoPath))
+                        {
+                            <a href="@Model.ParentPhotoPath" target="_blank">Student Photo</a>
+                            @* <img src="@Model.ParentPhotoPath" style="width:100px; height:100px;" /> *@
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Payment -->
+        <div class="card mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h5 class="mb-0">Registration payment</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <label asp-for="PaymentType" class="form-label"></label>
+                        <select asp-for="PaymentType" id="PaymentType" class="form-control">
+                            <option value="">Please Select Payment type</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Online">Online</option>
+                        </select>
+                        <span asp-validation-for="PaymentType" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="Amount" class="form-label"></label>
+                        <input asp-for="Amount" id="Amount" class="form-control text-center" placeholder="Enter Amount" readonly />
+                        <span asp-validation-for="Amount" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Status" class="form-label"></label>
+                        <select asp-for="Status" id="Status" class="form-control">
+                            <option value="">Select Status</option>
+                            <option value="Due">Due</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-3">
+            <button type="submit" class="btn btn-warning">Save</button>
+            <button type="reset" class="btn btn-dark">Reset</button>
+        </div>
+    </form>
+</div>
+
+
+
+
+ @section Scripts {
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/js/addstudent.js"></script>
+	
+ <partial name="_ValidationScriptsPartial" />
+
+}
+
+

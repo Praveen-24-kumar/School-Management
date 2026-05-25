@@ -1,0 +1,161 @@
+﻿@model SchoolManagement.Models.AddStudentModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Student Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  
+</head>
+<body>
+    <div id="printArea">
+    <div class="container mt-4" id="printArea">
+        <h3 class="mb-4 text-center">Student Details</h3>
+
+        <!-- Student Information Card -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Student Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Fields Left -->
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name :-</label>
+                                <input type="text" class="form-control" value="@Model.Name" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Class :-</label>
+                                <input type="text" class="form-control" value="@Model.Class" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Section :-</label>
+                                <input type="text" class="form-control" value="@Model.Section" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Gender :-</label>
+                                <input type="text" class="form-control" value="@Model.Gender" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth :-</label>
+                                <input type="text" class="form-control" value="@Model.DOB" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Roll :-</label>
+                                <input type="text" class="form-control" value="@Model.Roll" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Admission No :-</label>
+                                <input type="text" class="form-control" value="@Model.AdmissionNo" readonly />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Religion :-</label>
+                                <input type="text" class="form-control" value="@Model.Religion" readonly />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label">Email :-</label>
+                                <input type="text" class="form-control" value="@Model.Email" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Photo Right -->
+                    <div class="col-md-4 d-flex flex-column align-items-center">
+                        @if (!string.IsNullOrEmpty(Model.StudentPhotoPath))
+                        {
+                            <img src="@Model.StudentPhotoPath" alt="Student Photo" class="img-thumbnail mb-2" style="width:180px; height:180px; object-fit:cover;">
+                            <small class="text-center text-muted">Student Photo</small>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parents Information Card -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Parents Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Father Name</label>
+                        <input type="text" class="form-control" value="@Model.FatherName" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mother Name</label>
+                        <input type="text" class="form-control" value="@Model.MotherName" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Father Occupation</label>
+                        <input type="text" class="form-control" value="@Model.FatherOccupation" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mother Occupation</label>
+                        <input type="text" class="form-control" value="@Model.MotherOccupation" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" value="@Model.Phone" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nationality</label>
+                        <input type="text" class="form-control" value="@Model.Nationality" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Present Address</label>
+                        <input type="text" class="form-control" value="@Model.PresentAddress" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Permanent Address</label>
+                        <input type="text" class="form-control" value="@Model.PermanentAddress" readonly />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Parent Photo</label><br />
+                        @if (!string.IsNullOrEmpty(Model.ParentPhotoPath))
+                        {
+                            <img src="@Model.ParentPhotoPath" alt="Parent Photo" class="img-thumbnail" style="width:150px; height:150px; object-fit:cover;">
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Info Card -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Registration Payment</h5>
+            </div>
+            <div class="card-body row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Payment Type</label>
+                    <input type="text" class="form-control" value="@Model.PaymentType" readonly />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Amount</label>
+                    <input type="text" class="form-control" value="@Model.Amount" readonly />
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Status</label>
+                    <input type="text" class="form-control" value="@Model.Status" readonly />
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons (hidden in print) -->
+            <div class="text-center mt-3 no-print">
+                <button class="btn btn-success" onclick="window.print()">
+                    <i class="fa fa-print"></i> Print
+                </button>
+            <a asp-action="StudentList" class="btn btn-secondary">Back to List</a>
+            <a asp-action="Add" asp-route-id="@Model.StudentId" class="btn btn-primary">Edit</a>
+        </div>
+    </div>
+    </div>
+</body>
+</html>
